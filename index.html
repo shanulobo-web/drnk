@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Be My Valentine 💖</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(#ffc0cb, #ffb6c1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+  }
+  .container { text-align: center; }
+  h1 { color: #d63384; font-size: 2.6rem; }
+  .teddy { font-size: 6rem; }
+  button {
+    font-size: 1.4rem;
+    padding: 14px 34px;
+    border: none;
+    border-radius: 40px;
+    cursor: pointer;
+  }
+  #yes { background: #ff4d6d; color: white; }
+  #no { background: #adb5bd; position: absolute; }
+  .hidden { display: none; }
+  img { width: 260px; border-radius: 20px; }
+  .heart {
+    position: absolute;
+    font-size: 22px;
+    animation: float 4s linear forwards;
+  }
+  @keyframes float {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-300px); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="container" id="questionBox">
+  <div class="teddy">🧸❤️</div>
+  <h1>Will u be my Valentine, Diva?</h1>
+  <br>
+  <button id="yes">Yes 💖</button>
+  <button id="no">No 🙄</button>
+</div>
+<div class="container hidden" id="yesBox">
+  <h1>BEST. DECISION. EVER. 😭💘</h1>
+  <img src="https://media.giphy.com/media/UuB5lh1bL1Dl6svihe/giphy.gif">
+  <p style="font-size:1.5rem;">Come hereee 🤗💖</p>
+</div>
+<script>
+  const noBtn = document.getElementById("no");
+  const yesBtn = document.getElementById("yes");
+  const questionBox = document.getElementById("questionBox");
+  const yesBox = document.getElementById("yesBox");
+
+  noBtn.addEventListener("mouseover", () => {
+    noBtn.style.left = Math.random() * 80 + "vw";
+    noBtn.style.top = Math.random() * 80 + "vh";
+  });
+
+  yesBtn.addEventListener("click", () => {
+    questionBox.classList.add("hidden");
+    yesBox.classList.remove("hidden");
+    for (let i = 0; i < 40; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.bottom = "0px";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+  });
+</script>
+</body>
+</html>
